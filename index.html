@@ -1,0 +1,604 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment</title>
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        --primary-color: #2563eb;
+        --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --card-bg: #ffffff;
+        --radius-lg: 24px;
+        --radius-md: 12px;
+        --shadow-smooth:
+          0 10px 30px -5px rgba(0, 0, 0, 0.05),
+          0 20px 40px -10px rgba(0, 0, 0, 0.03);
+        --shadow-button: 0 4px 14px rgba(37, 99, 235, 0.3);
+      }
+
+      body {
+        font-family:
+          "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg-gradient);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+
+      /* Premium Main Header */
+      .main-title {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-align: center;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+      }
+
+      /* Profile/Avatar Styling */
+      .profile-img-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .profile-img-container::before {
+        content: "";
+        position: absolute;
+        width: 106px;
+        height: 106px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        top: -4px;
+        z-index: 1;
+        opacity: 0.15;
+      }
+
+      .profile-img {
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        background: #f8fafc;
+      }
+
+      /* Premium Form Container */
+      .form-box {
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-smooth);
+        width: 100%;
+        max-width: 440px;
+        box-sizing: border-box;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      .form-box h2 {
+        margin-top: 0;
+        margin-bottom: 25px;
+        color: var(--text-main);
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #475569;
+        font-size: 13.5px;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        box-sizing: border-box;
+        color: var(--text-main);
+        background-color: #f8fafc;
+        transition: all 0.25s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        background-color: white;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+      }
+
+      /* Interactive Submit Button */
+      .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-button);
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        filter: brightness(1.05);
+      }
+
+      .btn-submit:active {
+        transform: translateY(0);
+      }
+
+      .btn-submit:disabled {
+        background: #cbd5e1;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+        filter: none;
+      }
+
+      /* Stylized Fee Button */
+      .fee-btn-container {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .btn-fee {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .btn-fee:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        transform: scale(1.02);
+      }
+
+      /* Premium Modal Window */
+      .custom-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .custom-modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: var(--radius-lg);
+        width: 95%;
+        max-width: 600px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        animation: premiumPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        max-height: 80vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: var(--text-main);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .close-btn {
+        background: #f1f5f9;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--text-muted);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+
+      .close-btn:hover {
+        background: #e2e8f0;
+        color: var(--text-main);
+      }
+
+      .modal-body {
+        overflow-y: auto;
+        margin-bottom: 22px;
+        border-radius: var(--radius-md);
+        border: 1px solid #e2e8f0;
+      }
+
+      .fee-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      .fee-table th,
+      .fee-table td {
+        padding: 14px 18px;
+        text-align: left;
+      }
+
+      .fee-table th {
+        background: #f8fafc;
+        color: var(--text-muted);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .fee-table td {
+        border-bottom: 1px solid #f1f5f9;
+        color: var(--text-main);
+      }
+
+      .fee-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .fee-table tr:hover td {
+        background: #f8fafc;
+      }
+
+      .modal-footer {
+        text-align: right;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 18px;
+      }
+
+      .btn-close-modal {
+        padding: 11px 22px;
+        background: #f1f5f9;
+        color: var(--text-main);
+        border: none;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+
+      .btn-close-modal:hover {
+        background: #e2e8f0;
+      }
+
+      @keyframes premiumPop {
+        from {
+          transform: scale(0.95) translateY(15px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-title">Palli Medical Center</div>
+
+    <!-- Profile Image Element -->
+    <div class="profile-img-container">
+      <img
+        src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=250&q=80"
+        alt="Center Avatar"
+        class="profile-img" />
+    </div>
+
+    <div class="form-box">
+      <h2>
+        <i
+          class="fa-solid fa-calendar-plus"
+          style="color: #2563eb; margin-right: 10px"></i>
+        Book Appointment
+      </h2>
+
+      <div class="fee-btn-container">
+        <button type="button" class="btn-fee" id="openModalBtn">
+          <i class="fa-solid fa-money-bill-wave" style="margin-right: 6px"></i>
+          View Fee Structure
+        </button>
+      </div>
+
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label for="patientName">Patient Name</label>
+          <input
+            type="text"
+            id="patientName"
+            required
+            placeholder="Enter patient name" />
+        </div>
+
+        <div class="form-group">
+          <label for="doctorName">Select Doctor</label>
+          <select id="doctorName" required>
+            <option value="">-- Choose Doctor --</option>
+            <option value="Dr. Teekam">Dr. Teekam (General Physician)</option>
+            <option value="Dr. Gotam">Dr. Gotam (Pediatrician)</option>
+            <option value="Dr. Nand Lal">Dr. Nand Lal (Cardiologist)</option>
+            <option value="Dr. Mahesh Kumar">
+              Dr. Mahesh Kumar (Neurologist)
+            </option>
+            <option value="Dr. Nosheen">Dr. Nosheen (Gynecologist)</option>
+            <option value="Dr. Vinod Kumar">Dr. Vinod Kumar (Physician)</option>
+            <option value="Dr. Noman Ali">Dr. Noman Ali (Pediatrician)</option>
+            <option value="Dr. Faisal Mehmood">
+              Dr. Faisal Mehmood (Cardiologist)
+            </option>
+            <option value="Dr. Zafar Iqbal">
+              Dr. Zafar Iqbal (Neurologist)
+            </option>
+            <option value="Dr. Ayesha Khan">
+              Dr. Ayesha Khan (Gynecologist)
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="appointmentDate">Date</label>
+          <input type="date" id="appointmentDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Mobile Number</label>
+          <input
+            type="number"
+            id="phone"
+            required
+            placeholder="Enter mobile number" />
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          Save Appointment
+        </button>
+      </form>
+    </div>
+
+    <!-- Fees Modal Box -->
+    <div class="custom-modal" id="feesModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Doctor Consultation Fees</h3>
+          <button type="button" class="close-btn" id="closeModalIcon">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Fee (PKR)</th>
+                <th>Timing & Day</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dr. Teekam</td>
+                <td>General Physician</td>
+                <td>1,500</td>
+                <td>Mon-Sat 09:00 AM-01:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Gotam</td>
+                <td>Pediatrician</td>
+                <td>1,800</td>
+                <td>Mon, Wed, Fri 11:00 AM-03:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Nand Lal</td>
+                <td>Cardiologist</td>
+                <td>2,500</td>
+                <td>Tue, Thu, Sat 05:00 PM-08:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Mahesh Kumar</td>
+                <td>Neurologist</td>
+                <td>2,200</td>
+                <td>Mon, Thu 06:00 PM-09:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Nosheen</td>
+                <td>Gynecologist</td>
+                <td>2,000</td>
+                <td>Mon-Fri 02:00 PM-05:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Vinod Kumar</td>
+                <td>Physician</td>
+                <td>1,500</td>
+                <td>Mon-Sat 10:00 AM-02:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Noman Ali</td>
+                <td>Pediatrician</td>
+                <td>1,800</td>
+                <td>Tue, Thu, Sat 04:00 PM-07:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Faisal Mehmood</td>
+                <td>Cardiologist</td>
+                <td>2,500</td>
+                <td>Mon, Wed, Fri 03:00 PM-06:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Zafar Iqbal</td>
+                <td>Neurologist</td>
+                <td>2,200</td>
+                <td>Tue, Thu 05:00 PM-08:00 PM</td>
+              </tr>
+              <tr>
+                <td>Dr. Ayesha Khan</td>
+                <td>Gynecologist</td>
+                <td>2,000</td>
+                <td>Mon-Fri 01:00 PM-04:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-close-modal" id="closeModalBtn">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("feesModal");
+      const openBtn = document.getElementById("openModalBtn");
+      const closeBtn = document.getElementById("closeModalBtn");
+      const closeIcon = document.getElementById("closeModalIcon");
+
+      openBtn.addEventListener("click", () => modal.classList.add("active"));
+      closeBtn.addEventListener("click", () =>
+        modal.classList.remove("active"),
+      );
+      closeIcon.addEventListener("click", () =>
+        modal.classList.remove("active"),
+      );
+
+      window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("active");
+        }
+      });
+
+      document
+        .getElementById("appointmentForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Khas Khayal Rakhein: Is deployment URL ko apne latest New Deployment URL se replace lazmi karein.
+          const scriptURL =
+            "https://script.google.com/macros/s/AKfycbzBSw4s_ugD6BADDaYUWAOLdJq-FuC5wEYRAVRi2XoDX7vfF4lbXZ2BeudMFGtRkKPy0w/exec";
+
+          const pName = document.getElementById("patientName").value;
+          const dName = document.getElementById("doctorName").value;
+          const cleanDoctor = dName.split("(")[0].trim();
+          const aDate = document.getElementById("appointmentDate").value;
+          const pPhone = document.getElementById("phone").value;
+          const randomId = Math.floor(1000 + Math.random() * 9000);
+
+          const submitBtn = document.getElementById("submitBtn");
+          submitBtn.innerText = "Checking Slots & Booking...";
+          submitBtn.disabled = true;
+
+          const doctorFees = {
+            "Dr. Teekam": 1500,
+            "Dr. Gotam": 1800,
+            "Dr. Nand Lal": 2500,
+            "Dr. Mahesh Kumar": 2200,
+            "Dr. Nosheen": 2000,
+            "Dr. Vinod Kumar": 1500,
+            "Dr. Noman Ali": 1800,
+            "Dr. Faisal Mehmood": 2500,
+            "Dr. Zafar Iqbal": 2200,
+            "Dr. Ayesha Khan": 2000,
+          };
+          const selectedFees = doctorFees[cleanDoctor] || 1500;
+
+          const finalUrl = `${scriptURL}?action=book&id=${randomId}&name=${encodeURIComponent(pName)}&doctor=${encodeURIComponent(cleanDoctor)}&date=${encodeURIComponent(aDate)}&disease=${encodeURIComponent(pPhone)}`;
+
+          fetch(finalUrl)
+            .then((response) => response.json())
+            .then((result) => {
+              if (result.status === "FULL") {
+                alert(
+                  `Sorry! ${cleanDoctor}'s appointments are full for today. Maximum limit of 30 patients reached.`,
+                );
+                submitBtn.innerText = "Save Appointment";
+                submitBtn.disabled = false;
+              } else if (result.status === "SUCCESS") {
+                let currentRevenue =
+                  parseInt(localStorage.getItem("revenue")) || 450000;
+                currentRevenue += selectedFees;
+                localStorage.setItem("revenue", currentRevenue);
+
+                // Yaad rakhein: Aapke paas 'receipt.html' file bhi GitHub repository me honi chahiye.
+                window.location.href = `receipt.html?name=${encodeURIComponent(pName)}&doctor=${encodeURIComponent(dName)}&date=${encodeURIComponent(aDate)}&phone=${encodeURIComponent(pPhone)}&id=${randomId}&token=${result.token}`;
+              }
+            })
+            .catch((error) => {
+              console.error("Error saving data:", error);
+              alert(
+                "Server connection issue. Please check your Google Apps Script Deployment configuration or CORS policy.",
+              );
+              submitBtn.innerText = "Save Appointment";
+              submitBtn.disabled = false;
+            });
+        });
+    </script>
+  </body>
+</html>
